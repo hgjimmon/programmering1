@@ -1,62 +1,74 @@
-#include "FirebaseESP8266.h"  // Inkluderar biblioteket för Firebase
-#include <ESP8266WiFi.h>      // Inkluderar biblioteket för WiFi-funktioner
+#include "DHT.h"
+#include "FirebaseESP8266.h"
+#include <ESP8266WiFi.h>
+#include <NTPClient.h>
+#include <WiFiUdp.h>
 
-// Definiera Firebase-host och autentisering
-#define FIREBASE_HOST ""      // Här ska du ange din Firebase-host dvs url till databasen
-#define FIREBASE_AUTH ""      // Här ska du ange din Firebase-autentisering dvs web api nyckeln
+#define FIREBASE_HOST "temperaturprojekt-1ca94-default-rtdb.europe-west1.firebasedatabase.app"
+#define FIREBASE_AUTH "AIzaSyDzSbo4Z6pCu0K2hTqn8mQ4kqgbFKtSLPY"
 
-// Definiera WiFi-uppgifter
-#define WIFI_SSID "Hitachigymnasiet_2.4"  // WiFi-namn
-#define WIFI_PASSWORD "mittwifiarsabra" // WiFi-lösenord
+#define WIFI_SSID "Hitachigymnasiet"
+#define WIFI_PASSWORD "mittwifiarsabra"
 
-// Skapa Firebase Data-objekt
 FirebaseData firebaseData;
-int counter = 0; // En räknare för att hålla koll på loopens iterationer
+
+const byte sensorPin = D5;
+DHT dht(sensorPin, DHT11);
+
+// NTP: 3600 s = UTC+1 (svensk vintertid). Sommartid = 7200.
+const long utcOffsetInSeconds = 3600;
+const char *veckodagar[7] = {"Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"};
+
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, "pool.ntp.org", utcOffsetInSeconds);
 
 void setup() {
-  Serial.begin(115200); // Startar seriell kommunikation med en baudrate på 115200
-  pinMode(LED_BUILTIN, OUTPUT); // Sätter den inbyggda LED:n som utgång
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD); // Ansluter till WiFi-nätverket
+  Serial.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("Connecting to Wi-fi");
-  
-  // Väntar på att WiFi ska ansluta
   while (WiFi.status() != WL_CONNECTED) {
-    Serial.print("."); // Skriver ut punkter medan den väntar
-    delay(300); // Väntar 300 ms
+    Serial.print(".");
+    delay(300);
   }
-  
   Serial.println();
-  Serial.print("Connected with IP: "); // Skriver ut den lokala IP-adressen
+  Serial.print("Connected with IP: ");
   Serial.println(WiFi.localIP());
-  Serial.println();
-  
-  // Initierar Firebase med host och autentisering
+
+  dht.begin();
+  timeClient.begin();
+
   Firebase.begin(FIREBASE_HOST, FIREBASE_AUTH);
-  Firebase.reconnectWiFi(true); // Återansluter till WiFi automatiskt vid förlust
+  Firebase.reconnectWiFi(true);
 }
 
 void loop() {
-  delay(5000); // Väntar 5 sekunder mellan varje iteration
-  counter = counter + 1; // Ökar räknaren med 1
+  timeClient.update();
 
-  // Hämtar en boolean från Firebase för att styra LED:n
-  if (Firebase.getBool(firebaseData, "/led/led")) {
-      if (firebaseData.dataType() == "boolean") {         
-          Serial.println(firebaseData.boolData()); // Skriver ut värdet från Firebase
-          digitalWrite(LED_BUILTIN, firebaseData.boolData()); // Sätter LED:n baserat på värdet
-      }
+  float temperatur = dht.readTemperature();
+  float luftfuktighet = dht.readHumidity();
+
+  if (isnan(temperatur) || isnan(luftfuktighet)) {
+    Serial.println("Kunde inte läsa från sensorn – kontrollera kopplingen!");
+  } else {
+    String dag = veckodagar[timeClient.getDay()];
+    String tid = timeClient.getFormattedTime();  // HH:MM:SS med nollor
+
+    Serial.print(dag); 
+    Serial.print(" ");
+    Serial.print(tid);
+    Serial.print("  Temperatur: ");
+    Serial.print(temperatur);
+    Serial.print(" °C\tLuftfuktighet: ");
+    Serial.print(luftfuktighet);
+    Serial.println(" %");
+
+    Firebase.setFloat(firebaseData, "/temp", temperatur);
+    Firebase.setFloat(firebaseData, "/hum", luftfuktighet);
+    Firebase.setString(firebaseData, "/tid", tid);
+    Firebase.setString(firebaseData, "/dag", dag);
   }
 
-  // Hämtar ett heltal från Firebase och skriver ut det
-  if (Firebase.getInt(firebaseData, "/counter")) {
-   if (firebaseData.dataType() == "int") {
-      int val = firebaseData.intData(); // Hämtar heltalsvärdet
-      Serial.println(val); // Skriver ut värdet
-      delay(3000); // Väntar 3 sekunder
-      Firebase.setInt(firebaseData, "/counter", 60); // Sätter värdet till 60 i Firebase
-    }
-  }
-
-  // Sätter ett heltal i Firebase under en specifik väg
-  Firebase.setInt(firebaseData, "/Room/2022-10-25/Temp/1210", 5);
+  delay(60000);  // 1 mätning per minut
 }
