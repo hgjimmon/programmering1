@@ -29,14 +29,14 @@ function formatValue(value) {
 }
 
 temperatureRef.on("value", (snapshot) => {
-  document.getElementById("temp").textContent = formatValue(snapshot.val());
+  document.getElementById("temp").textContent = formatValue(snapshot.val()) + " " + "°C";
 }, (error) => {
   document.getElementById("status").textContent =
     "Kunde inte läsa temperatur: " + error.message;
 });
 
 humidityRef.on("value", (snapshot) => {
-  document.getElementById("humidity").textContent = formatValue(snapshot.val());
+  document.getElementById("humidity").textContent = formatValue(snapshot.val()) + " " + "%";
 }, (error) => {
   document.getElementById("status").textContent =
     "Kunde inte läsa luftfuktighet: " + error.message;
