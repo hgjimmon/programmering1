@@ -1,37 +1,26 @@
-<html>
+<!DOCTYPE html>
+<html lang="sv">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Temperatur och luftfuktighet</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="index.css">
     </head>
-    
-    <body class="body">
-        <main class="center">
-            <h1>Seanste mätningen</h1>
-            <section class="sensor-values">
-                <div class="dag">
-                    <strong>Dag</strong>
-                    <p><span id="dag">-</span></p>
-                </div>
-                <div class="tid">
-                    <strong>Tid</strong>
-                    <p><span id="tid">--:--:--</span></p>
-                </div>
-                <div class="temp">
-                    <strong>Temperatur</strong>
-                    <p><span id="temp">--.-</span> °C</p>
-                </div>
-                <div class="hum">
-                    <strong>Luftfuktighet</strong>
-                    <p><span id="humidity">--.-</span> %</p>
-                </div>
-                </div>
-            </section>
-        </main>
-
+    <body>
+        <div class="center">
+            <div>
+                <img id="myImage" src="light-bulb-off.png" style="width: 100px">
+            </div>
+            <div style="padding-top: 20px">
+                <label class="switch">
+                    <input id="checkbox" type="checkbox" onclick="turnOnOffLight()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div>
+                <input type="number" id="counter" placeholder="counter">
+                <button onclick="changeCounter()">Change Counter</button>
+            </div>
+        </div>
         <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>        
+        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
         <script src="index.js"></script>
     </body>
 </html>
