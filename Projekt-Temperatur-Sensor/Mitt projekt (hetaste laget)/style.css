@@ -6,24 +6,52 @@ h1 {
     border-top: 100px;
 }
 
-h1:hover{
-    font-size: 71px;
+.dag {
+    border: 5px solid black;
+    padding-left: 100px;
+    padding-right: 30px;
+    font-size: 25px;
+    display: flex;
+}
+
+.tid {
+    border: 5px solid black;
+    padding-left: 100px;
+    padding-right: 30px;
+    font-size: 25px;
+}
+
+.temp {
+    border: 5px solid black;
+    padding-left: 100px;
+    padding-right: 30px;
+    font-size: 25px;
+}
+
+.hum {
+    border: 5px solid black;
+    padding-left: 100px;
+    padding-right: 30px;
+    font-size: 25px;
 }
 
 .sensor-values {
     display: flex;
     justify-content: space-around;
-    font-size: 25px;
-    border: 5px solid black;;
     font-weight: 1000;
-}
-
-.sensor-values:hover{
-    font-size: 25.5px;
 }
 
 .sensor {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.body {
+    background-color: rgb(65, 175, 107);
+}
+
+#timetable {
+    width: 200px;
+    display: flex;
 }
