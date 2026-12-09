@@ -6,6 +6,9 @@ h1 {
     border-top: 100px;
 }
 
+
+
+
 .dag {
     text-align: center;
     border: 5px solid black;
@@ -27,6 +30,17 @@ h1 {
 .dag p {
     font-weight: normal;
 }
+
+#calenderPic {
+    width: 200px;
+}
+
+#dag {
+    font-size: 25px;
+}
+
+
+
 
 .tid {
     text-align: center;
@@ -50,6 +64,17 @@ h1 {
 .tid p {
     font-weight: normal;
 }
+
+#clockPic {
+    width: 150px;
+}
+
+#tid {
+    font-size: 25px;
+}
+
+
+
 
 .temp {
     text-align: center;
@@ -75,6 +100,17 @@ h1 {
     font-weight: normal;
 }
 
+#temperaturePic {
+    width: 150px;
+}
+
+#temp {
+    font-size: 25px;
+}
+
+
+
+
 .hum {
     text-align: center;
     border: 5px solid black;
@@ -99,6 +135,17 @@ h1 {
     font-weight: normal;
 }
 
+#humidityPic {
+    width: 150px;
+}
+
+#hum {
+    font-size: 25px;
+}
+
+
+
+
 .sensor-values {
     display: flex;
     justify-content: space-around;
@@ -107,36 +154,4 @@ h1 {
 
 .body {
     background-color: rgb(79, 186, 120);
-}
-
-#calenderPic {
-    width: 200px;
-}
-
-#clockPic {
-    width: 150px;
-}
-
-#temperaturePic {
-    width: 150px;
-}
-
-#humidityPic {
-    width: 150px;
-}
-
-#dag {
-    font-size: 25px;
-}
-
-#tid {
-    font-size: 25px;
-}
-
-#temp {
-    font-size: 25px;
-}
-
-#hum {
-    font-size: 25px;
 }
