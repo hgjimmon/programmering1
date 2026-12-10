@@ -18,7 +18,7 @@ const db = firebase.database();
 
 const temperatureRef = db.ref("temp");
 const humidityRef = db.ref("hum");
-const dagRef = db.ref("dag")
+const datumRef = db.ref("datum")
 const tidRef = db.ref("tid")
 
 function formatValue(value) {
@@ -36,7 +36,7 @@ temperatureRef.on("value", (snapshot) => {
 });
 
 humidityRef.on("value", (snapshot) => {
-  document.getElementById("humidity").textContent = formatValue(snapshot.val()) + " " + "%";
+  document.getElementById("hum").textContent = formatValue(snapshot.val()) + " " + "%";
 }, (error) => {
   document.getElementById("status").textContent =
     "Kunde inte läsa luftfuktighet: " + error.message;
@@ -49,9 +49,9 @@ tidRef.on("value", (snapshot) => {
     "Kunde inte läsa tid: " + error.message;
 });
 
-dagRef.on("value", (snapshot) => {
-  document.getElementById("dag").textContent = snapshot.val() ?? "-";
+datumRef.on("value", (snapshot) => {
+  document.getElementById("datum").textContent = snapshot.val() ?? "-";
 }, (error) => {
   document.getElementById("status").textContent =
-    "Kunde inte läsa dag: " + error.message;
+    "Kunde inte läsa datum: " + error.message;
 });
